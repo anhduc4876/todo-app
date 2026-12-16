@@ -1,0 +1,9 @@
+.app { max-width: 480px; margin: 2rem auto; font-family: system-ui, sans-serif; text-align: left; }
+form { display: flex; gap: .5rem; flex-wrap: wrap; align-items: center; }
+form input { flex: 1; padding: .4rem; }
+.filters { display: flex; gap: .5rem; margin: 1rem 0; }
+.filters button[aria-pressed='true'] { font-weight: bold; text-decoration: underline; }
+ul { list-style: none; padding: 0; }
+li { display: flex; justify-content: space-between; padding: .3rem 0; }
+.done { text-decoration: line-through; color: #888; }
+.error { color: #c00; }
