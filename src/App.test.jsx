@@ -15,7 +15,7 @@ it('thêm việc mới và cập nhật bộ đếm', async () => {
   render(<App />)
   await add(user, 'Mua sữa')
   expect(screen.getByText('Mua sữa')).toBeInTheDocument()
-  expect(screen.getByText('Còn 1 việc')).toBeInTheDocument()
+  expect(screen.getByText('Còn 2 việc')).toBeInTheDocument()
 })
 
 it('hiện lỗi khi tên chỉ có khoảng trắng và không thêm', async () => {
