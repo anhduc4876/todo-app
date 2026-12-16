@@ -42,3 +42,11 @@ it('hoàn thành, lọc và xóa việc', async () => {
   await user.click(screen.getAllByRole('button', { name: 'Xóa' })[0])
   expect(screen.queryByText('Việc A')).not.toBeInTheDocument()
 })
+
+it('hiện số ký tự đã nhập trên giới hạn 100', async () => {
+  const user = userEvent.setup()
+  render(<App />)
+  expect(screen.getByText('0/100')).toBeInTheDocument()
+  await user.type(screen.getByLabelText('Tên công việc'), 'abc')
+  expect(screen.getByText('3/100')).toBeInTheDocument()
+})
