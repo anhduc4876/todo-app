@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import './App.css'
 import {
   createTask, toggleTask, removeTask, filterTasks,
-  countRemaining, loadTasks, saveTasks,
+  countRemaining, loadTasks, saveTasks, clearDone,
 } from './lib/todo'
 
 const FILTERS = [
@@ -61,6 +61,7 @@ export default function App() {
         ))}
       </ul>
       <p>Còn {countRemaining(tasks)} việc</p>
+      <button onClick={() => setTasks(clearDone(tasks))}>Xóa việc đã xong</button>
     </main>
   )
 }
