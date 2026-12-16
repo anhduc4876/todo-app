@@ -1,6 +1,6 @@
 import { describe, it, expect, beforeEach } from 'vitest'
 import {
-  createTask, toggleTask, removeTask, filterTasks, countRemaining, loadTasks, validateTitle,
+  createTask, toggleTask, removeTask, filterTasks, countRemaining, loadTasks, validateTitle, clearDone,
 } from './todo'
 
 const sample = () => [
@@ -60,4 +60,11 @@ describe('filterTasks / countRemaining', () => {
 describe('loadTasks', () => {
   beforeEach(() => localStorage.clear())
   it('trả [] khi chưa có dữ liệu', () => expect(loadTasks()).toEqual([]))
+})
+
+describe('clearDone', () => {
+  it('chỉ giữ lại việc chưa xong', () => {
+    expect(clearDone(sample()).map((t) => t.id)).toEqual(['a'])
+  })
+  it('trả danh sách rỗng khi không có việc nào', () => expect(clearDone([])).toEqual([]))
 })

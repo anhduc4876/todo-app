@@ -43,6 +43,17 @@ it('hoàn thành, lọc và xóa việc', async () => {
   expect(screen.queryByText('Việc A')).not.toBeInTheDocument()
 })
 
+it('xóa tất cả việc đã xong bằng một nút', async () => {
+  const user = userEvent.setup()
+  render(<App />)
+  await add(user, 'Việc A')
+  await add(user, 'Việc B')
+  await user.click(screen.getByRole('checkbox', { name: 'Việc A' }))
+  await user.click(screen.getByRole('button', { name: 'Xóa việc đã xong' }))
+  expect(screen.queryByText('Việc A')).not.toBeInTheDocument()
+  expect(screen.getByText('Việc B')).toBeInTheDocument()
+})
+
 it('hiện số ký tự đã nhập trên giới hạn 100', async () => {
   const user = userEvent.setup()
   render(<App />)
