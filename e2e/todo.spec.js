@@ -8,7 +8,7 @@ test('thêm, hoàn thành rồi lọc một việc', async ({ page }) => {
   await page.getByRole('button', { name: 'Thêm' }).click()
   await page.getByRole('checkbox', { name: 'Nộp báo cáo' }).check()
   await expect(page.getByText('Còn 1 việc')).toBeVisible()
-  await page.getByRole('button', { name: 'Đã xong' }).click()
+  await page.getByRole('button', { name: 'Đã xong', exact: true }).click()
   await expect(page.getByText('Nộp báo cáo')).toBeVisible()
   await expect(page.getByText('Đọc sách')).toHaveCount(0)
 })

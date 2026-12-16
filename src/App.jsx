@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import './App.css'
 import {
   createTask, toggleTask, removeTask, filterTasks,
-  countRemaining, loadTasks, saveTasks,
+  countRemaining, loadTasks, saveTasks, clearDone, MAX_TITLE,
 } from './lib/todo'
 
 const FILTERS = [
@@ -37,6 +37,7 @@ export default function App() {
         <label htmlFor="title">Tên công việc</label>
         <input id="title" value={title} onChange={(e) => setTitle(e.target.value)} />
         <button type="submit">Thêm</button>
+        <small aria-label="Số ký tự">{title.trim().length}/{MAX_TITLE}</small>
       </form>
       {error && <p role="alert" className="error">{error}</p>}
 
@@ -61,6 +62,7 @@ export default function App() {
         ))}
       </ul>
       <p>Còn {countRemaining(tasks)} việc</p>
+      <button onClick={() => setTasks(clearDone(tasks))}>Xóa việc đã xong</button>
     </main>
   )
 }
