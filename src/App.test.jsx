@@ -53,3 +53,11 @@ it('xóa tất cả việc đã xong bằng một nút', async () => {
   expect(screen.queryByText('Việc A')).not.toBeInTheDocument()
   expect(screen.getByText('Việc B')).toBeInTheDocument()
 })
+
+it('hiện số ký tự đã nhập trên giới hạn 100', async () => {
+  const user = userEvent.setup()
+  render(<App />)
+  expect(screen.getByText('0/100')).toBeInTheDocument()
+  await user.type(screen.getByLabelText('Tên công việc'), 'abc')
+  expect(screen.getByText('3/100')).toBeInTheDocument()
+})
